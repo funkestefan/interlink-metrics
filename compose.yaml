@@ -1,0 +1,20 @@
+services:
+  interlink-exporter:
+    build: .
+    image: interlink-exporter:latest
+    container_name: interlink-exporter
+    restart: unless-stopped
+    ports:
+      - "5405:5405"
+    secrets:
+      - interlink_api_key
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    logging:
+      driver: json-file
+      options: {max-size: "10m", max-file: "3"}
+
+secrets:
+  interlink_api_key:
+    file: ./secrets/interlink_api_key
